@@ -12,7 +12,7 @@ export class CoffeesController {
         return `this action return #${id} coffee`;
     }
     @Post()
-    create(@Body() body:{"name":string}){
-        return Body;
+    create(@Body() body:{name:string}){
+        return body;
     }
 }
