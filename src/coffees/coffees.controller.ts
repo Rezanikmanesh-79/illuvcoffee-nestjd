@@ -1,18 +1,59 @@
-import { Body, Controller,Get, Param, Post } from '@nestjs/common';
-import { get } from 'http';
+import {
+    Body,
+    Controller,
+    Delete,
+    Get,
+    Param,
+    Patch,
+    Post,
+    Query,
+} from '@nestjs/common';
+
+import { CoffeesService } from './coffees.service.js';
+import type { Coffee } from './entities/entities.entity.js';
+import { CreateCoffeeDto } from './dto/create-coffee.dto/create-coffee.dto.js';
+import { UpdateCoffeeDto } from './dto/update-coffee.dto/update-coffee.dto.js';
 
 @Controller('coffees')
 export class CoffeesController {
-    @Get('flavors')
-    findAll(){
-        return 'this action return all coffees';
+
+    constructor(
+        private readonly coffeesService: CoffeesService,
+    ) {}
+
+    @Get()
+    findAll(
+        @Query() paginationQuery: {
+            limit: string;
+            offset: string;
+        },
+    ) {
+        const { limit, offset } = paginationQuery;
+
+        return this.coffeesService.findAll();
     }
+
     @Get(':id')
-    findOne(@Param('id') id:string){
-        return `this action return #${id} coffee`;
+    // cuz of transform : true main.ts
+    findOne(@Param('id') id: number) {
+        return this.coffeesService.findOne(''+id);
     }
+
     @Post()
-    create(@Body() body:{name:string}){
-        return body;
+    create(@Body() createCoffeeDto:CreateCoffeeDto) {
+        return this.coffeesService.create(createCoffeeDto);
+    }
+
+    @Patch(':id')
+    update(
+        @Param('id') id: number,
+        @Body() updateCoffeeDto: UpdateCoffeeDto,
+    ) {
+        return this.coffeesService.update(''+id, updateCoffeeDto);
+    }
+
+    @Delete(':id')
+    remove(@Param('id') id: number) {
+        return this.coffeesService.remove(''+id);
     }
 }
