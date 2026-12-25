@@ -7,6 +7,7 @@ import { AppService } from './app.service.js';
 import { CoffeesController } from './coffees/coffees.controller.js';
 import { CoffeesService } from './coffees/coffees.service.js';
 import { CoffeesModule } from './coffees/coffees.module.js';
+import { TypeOrmModule } from '@nestjs/typeorm';
 
 export const { ObserveModule, ObserveInstrument } =
   createObserveModule();
@@ -19,6 +20,19 @@ export const { ObserveModule, ObserveInstrument } =
       serviceId: 'illuvcoffee',
     }),
     CoffeesModule,
+    TypeOrmModule.forRoot({
+      type:'postgres',
+      host:'localhost',
+      port:9999,
+      username:'postgres',
+      password:'pass123',
+      database:'illuvcoffee',
+      autoLoadEntities:true,
+      // desabil it in product
+      synchronize:true
+
+    })
+
   ],
   controllers: [
     AppController,

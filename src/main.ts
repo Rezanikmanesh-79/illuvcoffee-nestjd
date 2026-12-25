@@ -13,7 +13,10 @@ async function bootstrap() {
     // Reject requests containing properties not defined in the DTO.
     forbidNonWhitelisted:true,
     // Automatically transform incoming payloads into DTO instances.
-    transform:true
+    transform:true,
+    transformOptions: {
+      enableImplicitConversion: true,
+    }
   }));
   await app.listen(process.env.PORT ?? 3000);
 }

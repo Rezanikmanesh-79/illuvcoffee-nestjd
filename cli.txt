@@ -8,3 +8,7 @@ nest g module  -> g module coffees
 
   npm install class-validator class-transformer
   npm i @nestjs/mapped-types
+
+
+------------------------------------------------------
+npx typeorm migration:create src/migrations/CoffeeRefactor

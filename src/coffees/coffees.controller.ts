@@ -10,9 +10,10 @@ import {
 } from '@nestjs/common';
 
 import { CoffeesService } from './coffees.service.js';
-import type { Coffee } from './entities/entities.entity.js';
+import type { Coffee } from './entities/coffee.entity/coffee.entity.js';
 import { CreateCoffeeDto } from './dto/create-coffee.dto/create-coffee.dto.js';
 import { UpdateCoffeeDto } from './dto/update-coffee.dto/update-coffee.dto.js';
+import { PaginationQueryDto } from '../common/dto/pagination-query.dto/pagination-query.dto.js';
 
 @Controller('coffees')
 export class CoffeesController {
@@ -22,15 +23,10 @@ export class CoffeesController {
     ) {}
 
     @Get()
-    findAll(
-        @Query() paginationQuery: {
-            limit: string;
-            offset: string;
-        },
-    ) {
+    findAll(@Query() paginationQuery: PaginationQueryDto,) 
+    {
         const { limit, offset } = paginationQuery;
-
-        return this.coffeesService.findAll();
+        return this.coffeesService.findAll(paginationQuery);
     }
 
     @Get(':id')
