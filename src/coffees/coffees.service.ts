@@ -14,6 +14,7 @@ import { PaginationQueryDto } from '../common/dto/pagination-query.dto/paginatio
 import { EventEntity } from '../events/entities/event.entity/event.entity.js';
 
 @Injectable()
+
 export class CoffeesService {
   constructor(
     @InjectRepository(Coffee)

@@ -1,4 +1,3 @@
-import { join } from 'path';
 import {
   Column,
   Entity,
@@ -14,11 +13,12 @@ export class Coffee {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @Column({nullable:true})
-  description:true
 
   @Column()
   name: string;
+
+  @Column({nullable:true})
+  description:true
 
  @Column({default:0})
  recommendation:number;
