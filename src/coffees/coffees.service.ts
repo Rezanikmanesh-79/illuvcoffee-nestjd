@@ -1,7 +1,9 @@
 
 import {
+  Inject,
   Injectable,
   NotFoundException,
+  Scope,
 } from '@nestjs/common';
 
 import { Coffee } from './entities/coffee.entity/coffee.entity.js';
@@ -12,6 +14,7 @@ import { Repository,DataSource  } from 'typeorm';
 import { Flavor } from './entities/flavor.entity/flavor.entity.js';
 import { PaginationQueryDto } from '../common/dto/pagination-query.dto/pagination-query.dto.js';
 import { EventEntity } from '../events/entities/event.entity/event.entity.js';
+import { COFFEE_BRANDS } from './coffees.constans.js';
 
 @Injectable()
 
@@ -24,7 +27,13 @@ export class CoffeesService {
     private readonly flavorRepository:Repository<Flavor>,
 
     private readonly connection :DataSource,
-  ) {}
+
+    // this how we use custom string token in coffees.module.ts
+    @Inject(COFFEE_BRANDS) coffeeBrand:string[],
+  ) {
+    // For sake of curiosity let use log 
+    console.log(coffeeBrand);
+  }
 
 
   async findAll(
