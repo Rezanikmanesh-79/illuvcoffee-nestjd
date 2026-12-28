@@ -38,6 +38,7 @@ export class CoffeesService {
     // For sake of curiosity let use log 
     // console.log(coffeeBrand);
     const databaseHost = this.configService.get<string>('DB_HOST');
+    console.log(`###################################################`);
     console.log(`Database Host: ${databaseHost}`);
   }
 
