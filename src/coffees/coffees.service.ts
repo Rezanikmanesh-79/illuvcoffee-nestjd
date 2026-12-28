@@ -7,7 +7,7 @@ import {
 } from '@nestjs/common';
 
 import { ConfigService } from '@nestjs/config';
-import { Coffee } from './entities/coffee.entity/coffee.entity.js';
+import type { ConfigType } from '@nestjs/config';import { Coffee } from './entities/coffee.entity/coffee.entity.js';
 import { CreateCoffeeDto } from './dto/create-coffee.dto/create-coffee.dto.js';
 import { UpdateCoffeeDto } from './dto/update-coffee.dto/update-coffee.dto.js';
 import { InjectRepository } from '@nestjs/typeorm';
@@ -16,7 +16,7 @@ import { Flavor } from './entities/flavor.entity/flavor.entity.js';
 import { PaginationQueryDto } from '../common/dto/pagination-query.dto/pagination-query.dto.js';
 import { EventEntity } from '../events/entities/event.entity/event.entity.js';
 import { COFFEE_BRANDS } from './coffees.constans.js';
-
+import coffeesConfig from './config/coffees.config.js';
 @Injectable()
 
 export class CoffeesService {
@@ -34,12 +34,20 @@ export class CoffeesService {
 
     // this how we use custom string token in coffees.module.ts
     @Inject(COFFEE_BRANDS) coffeeBrand:string[],
+    
+    // this is why we use registerAs not just normal func
+    // and this give us hole object
+    @Inject(coffeesConfig.KEY)
+    private readonly coffeesConfigoration: ConfigType <typeof coffeesConfig>,
   ) {
     // For sake of curiosity let use log 
     // console.log(coffeeBrand);
-    const databaseHost = this.configService.get<string>('DB_HOST');
+    // const databaseHost = this.configService.get('database.host');
+
+
     console.log(`###################################################`);
-    console.log(`Database Host: ${databaseHost}`);
+    // console.log(`Database Host: ${databaseHost}`);
+    console.log(coffeesConfigoration)
   }
 
 

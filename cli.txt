@@ -12,7 +12,6 @@ nest g module  -> g module coffees
   npm install pg
   npm install @nestjs/config
   npm i @hapi/joi
-  npm i @hapi/joi 
   npm i --save-dev @types/hapi__joi
 ------------------------------------------------------
 npx typeorm migration:create src/migrations/CoffeeRefactor

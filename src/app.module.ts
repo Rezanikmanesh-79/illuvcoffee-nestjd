@@ -10,6 +10,7 @@ import { AppService } from './app.service.js';
 import { CoffeesModule } from './coffees/coffees.module.js';
 import { CoffeeRatingModule } from './coffee-rating/coffee-rating.module.js';
 import { DatabaseModule } from './database/database.module.js';
+import appConfig from './config/app.config.js';
 
 export const { ObserveModule, ObserveInstrument } =
   createObserveModule();
@@ -19,10 +20,11 @@ export const { ObserveModule, ObserveInstrument } =
   @Module({
   imports: [
     ConfigModule.forRoot({
-      validationSchema: Joi.object({
-        DB_HOST: Joi.string().required(),
-        DB_PORT: Joi.number().default(5432),
-      }),
+      load:[appConfig]
+      // validationSchema: Joi.object({
+      //   DB_HOST: Joi.string().required(),
+      //   DB_PORT: Joi.number().default(5432),
+      // }),
     }),
 
     CoffeesModule,
