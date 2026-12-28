@@ -6,6 +6,7 @@ import {
   Scope,
 } from '@nestjs/common';
 
+import { ConfigService } from '@nestjs/config';
 import { Coffee } from './entities/coffee.entity/coffee.entity.js';
 import { CreateCoffeeDto } from './dto/create-coffee.dto/create-coffee.dto.js';
 import { UpdateCoffeeDto } from './dto/update-coffee.dto/update-coffee.dto.js';
@@ -28,11 +29,16 @@ export class CoffeesService {
 
     private readonly connection :DataSource,
 
+    private readonly configService: ConfigService,
+
+
     // this how we use custom string token in coffees.module.ts
     @Inject(COFFEE_BRANDS) coffeeBrand:string[],
   ) {
     // For sake of curiosity let use log 
-    console.log(coffeeBrand);
+    // console.log(coffeeBrand);
+    const databaseHost = this.configService.get<string>('DB_HOST');
+    console.log(`Database Host: ${databaseHost}`);
   }
 
 

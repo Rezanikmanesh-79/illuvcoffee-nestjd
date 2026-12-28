@@ -7,11 +7,12 @@ import { Coffee } from './entities/coffee.entity/coffee.entity.js';
 import { Flavor } from './entities/flavor.entity/flavor.entity.js';
 import { EventEntity } from '../events/entities/event.entity/event.entity.js';
 import { COFFEE_BRANDS } from './coffees.constans.js';
+import { ConfigModule } from '@nestjs/config';
 
 
 // class MockCoffeesService{}
 
-class ConfigService {}
+//class ConfigService {}
 // class DevelopmentConfigService {}
 // class ProductionConfigService {}
 
@@ -24,7 +25,7 @@ export class CoffeeBrandFactory{
 
 
 @Module({
-    imports:[TypeOrmModule.forFeature([Coffee,Flavor,EventEntity])], 
+    imports:[TypeOrmModule.forFeature([Coffee,Flavor,EventEntity]),ConfigModule], 
     controllers:[CoffeesController],
     providers:[CoffeesService,CoffeeBrandFactory,
       
