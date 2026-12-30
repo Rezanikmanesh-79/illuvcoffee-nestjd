@@ -7,6 +7,8 @@ import {
     Patch,
     Post,
     Query,
+    UsePipes,
+    ValidationPipe,
 } from '@nestjs/common';
 
 import { CoffeesService } from './coffees.service.js';
@@ -15,6 +17,12 @@ import { CreateCoffeeDto } from './dto/create-coffee.dto/create-coffee.dto.js';
 import { UpdateCoffeeDto } from './dto/update-coffee.dto/update-coffee.dto.js';
 import { PaginationQueryDto } from '../common/dto/pagination-query.dto/pagination-query.dto.js';
 
+
+// with this UsePipes we apply our validation on this controller
+// it's uses dto's for validation
+// you can also send class incense `new ValidationPipe()`
+// note try use classes instead of incense because of efficiency
+@UsePipes(ValidationPipe)
 @Controller('coffees')
 export class CoffeesController {
 

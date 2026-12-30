@@ -1,5 +1,5 @@
 
-import { Module } from '@nestjs/common';
+import { Module, ValidationPipe } from '@nestjs/common';
 import { createObserveModule } from '@nestjs/observe';
 import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
@@ -11,6 +11,7 @@ import { CoffeesModule } from './coffees/coffees.module.js';
 import { CoffeeRatingModule } from './coffee-rating/coffee-rating.module.js';
 import { DatabaseModule } from './database/database.module.js';
 import appConfig from './config/app.config.js';
+import { APP_PIPE} from '@nestjs/core';
 
 export const { ObserveModule, ObserveInstrument } =
   createObserveModule();
@@ -44,6 +45,13 @@ export const { ObserveModule, ObserveInstrument } =
     DatabaseModule,
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [
+    AppService, 
+//     {
+//     // this is special token form nestjs/core providing ValidationPipe on this manner and this apply globally
+//     provide:APP_PIPE,
+//     useClass:ValidationPipe
+//     }
+      ],
 })
 export class AppModule {}

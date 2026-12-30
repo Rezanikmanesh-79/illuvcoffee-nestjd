@@ -7,6 +7,7 @@ async function bootstrap() {
     instrument: ObserveInstrument,
   });
   //this activate http Validation
+  //global validation
   app.useGlobalPipes(new ValidationPipe({
     // Remove properties that are not defined in the DTO.
     whitelist:true,
