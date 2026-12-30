@@ -1,6 +1,10 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule, ObserveInstrument } from './app.module.js';
 import { ValidationPipe } from '@nestjs/common';
+import { HttpExeptionFilter } from './common/filters/http-exeption/http-exeption.filter.js';
+import { ApiKeyGuard } from './common/gaurds/api-key/api-key.guard.js';
+import { Reflector } from '@nestjs/core';
+import { ConfigService } from '@nestjs/config';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
@@ -19,6 +23,19 @@ async function bootstrap() {
       enableImplicitConversion: true,
     }
   }));
-  await app.listen(process.env.PORT ?? 3000);
+
+  // this how we write global Exeption handler
+  app.useGlobalFilters(new HttpExeptionFilter);
+  // gard  is used to deploy AAA concept 
+  // app.useGlobalGuards(new ApiKeyGuard);
+  // for use reflector 
+  // const reflector = app.get(Reflector);
+  // const configService = app.get(ConfigService);
+
+  // app.useGlobalGuards(
+  //   new ApiKeyGuard(reflector, configService),
+  // );
+
+await app.listen(process.env.PORT ?? 4000);
 }
 await bootstrap();
