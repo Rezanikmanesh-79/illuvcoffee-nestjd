@@ -15,8 +15,10 @@ nest g module  -> g module coffees
   npm i --save-dev @types/hapi__joi
 ------------------------------------------------------
 npx typeorm migration:create src/migrations/CoffeeRefactor
-
+ nest g module common   
  nest g filter common/filters/http-exeption
  node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
  nest g interceptor common/interceptors/wrap-response
  nest g interceptor common/interceptors/timeout
+ nest g pipe common/pipes/parse-int
+ nest g middleware common/middleware/logging 

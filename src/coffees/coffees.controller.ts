@@ -18,6 +18,7 @@ import { CreateCoffeeDto } from './dto/create-coffee.dto/create-coffee.dto.js';
 import { UpdateCoffeeDto } from './dto/update-coffee.dto/update-coffee.dto.js';
 import { PaginationQueryDto } from '../common/dto/pagination-query.dto/pagination-query.dto.js';
 import { Public } from '../common/decorators/public.decorator.js';
+import { ParseIntPipe } from '../common/pipes/parse-int/parse-int.pipe.js';
 
 
 // with this UsePipes we apply our validation on this controller
@@ -48,7 +49,8 @@ export class CoffeesController {
 
     @Get(':id')
     // cuz of transform : true main.ts
-    findOne(@Param('id') id: number) {
+    //this is our custom pipe
+    findOne(@Param('id',ParseIntPipe) id: number) {
         return this.coffeesService.findOne(''+id);
     }
 
