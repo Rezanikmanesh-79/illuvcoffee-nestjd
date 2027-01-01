@@ -18,3 +18,5 @@ npx typeorm migration:create src/migrations/CoffeeRefactor
 
  nest g filter common/filters/http-exeption
  node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
+ nest g interceptor common/interceptors/wrap-response
+ nest g interceptor common/interceptors/timeout
