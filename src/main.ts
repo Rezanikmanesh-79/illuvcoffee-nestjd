@@ -7,6 +7,7 @@ import { Reflector } from '@nestjs/core';
 import { ConfigService } from '@nestjs/config';
 import { WrapResponseInterceptor } from './common/interceptors/wrap-response/wrap-response.interceptor.js';
 import { TimeoutInterceptor } from './common/interceptors/timeout/timeout.interceptor.js';
+import { DocumentBuilder,SwaggerModule } from '@nestjs/swagger';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
@@ -24,7 +25,10 @@ async function bootstrap() {
     transformOptions: {
       enableImplicitConversion: true,
     }
-  }));
+
+    // this line build swagger
+
+    }));
 
   // this how we write global Exeption handler
   app.useGlobalFilters(new HttpExeptionFilter);
@@ -42,6 +46,19 @@ app.useGlobalInterceptors(
   new WrapResponseInterceptor(), 
   new TimeoutInterceptor
 )
+
+const options = new DocumentBuilder()
+  .setTitle('Iluvcoffee')
+  .setDescription('Coffee API documentation')
+  .setVersion('1.0')
+  .build();
+
+// Generate an OpenAPI document based on the application's routes, controllers, and DTOs.
+ const document = SwaggerModule.createDocument(app, options);
+
+ // Set up the Swagger UI at the '/api' route to explore and interact with the API documentation.
+ SwaggerModule.setup('api', app, document);
+
 await app.listen(process.env.PORT ?? 4000);
 }
 await bootstrap();

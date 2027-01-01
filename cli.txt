@@ -5,7 +5,7 @@ nest g module  -> g module coffees
 
   nest g class coffees/dto/create-coffee.dto --no-spec
   nest g class coffees/dto/update-coffee.dto --no-spec
-
+---------------------------------------------------
   npm install class-validator class-transformer
   npm i @nestjs/mapped-types
   npm i @nestjs/typeorm
@@ -15,6 +15,7 @@ nest g module  -> g module coffees
   npm i --save-dev @types/hapi__joi
 ------------------------------------------------------
 npx typeorm migration:create src/migrations/CoffeeRefactor
+-------------------------------------------------------
  nest g module common   
  nest g filter common/filters/http-exeption
  node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
@@ -22,3 +23,9 @@ npx typeorm migration:create src/migrations/CoffeeRefactor
  nest g interceptor common/interceptors/timeout
  nest g pipe common/pipes/parse-int
  nest g middleware common/middleware/logging 
+----------------------------------------------------
+OPENAPI SPECIFICATION 
+npm i @nestjs/swagger swagger-ui-express
+or 
+npm i @nestjs/swagger swagger-ui-fastify
+----------------------------------------------
